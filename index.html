@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Depot Makan Khas Wonogiri | Bakso, Mie Ayam, Mie Yamin & Soto</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .font-serif-title {
+            font-family: 'Playfair Display', serif;
+        }
+        .hero-bg {
+            background: linear-gradient(rgba(28, 17, 10, 0.72), rgba(28, 17, 10, 0.85)), 
+                        url('Gambar%20background.jpeg');
+            background-size: cover;
+            background-position: center;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-amber-50/40 text-stone-800 antialiased selection:bg-amber-600 selection:text-white">
+
+    <!-- Navbar -->
+    <nav class="sticky top-0 z-50 bg-stone-950/95 backdrop-blur-md text-white border-b border-amber-900/40 shadow-lg">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-full bg-amber-600 flex items-center justify-center text-white font-bold text-lg shadow">
+                    <i class="fa-solid fa-bowl-food"></i>
+                </span>
+                <div>
+                    <span class="font-serif-title font-bold text-lg tracking-wide text-amber-400 block leading-none">Depot Wonogiri</span>
+                    <span class="text-[10px] uppercase tracking-widest text-stone-300">Asli Cita Rasa Nusantara</span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav -->
+            <div class="hidden md:flex items-center gap-7 text-sm font-medium">
+                <a href="#keunggulan" class="hover:text-amber-400 transition">Keunggulan</a>
+                <a href="#menu" class="hover:text-amber-400 transition">Daftar Menu</a>
+                <a href="#lokasi" class="hover:text-amber-400 transition">Lokasi & Jam Buka</a>
+                <a href="#ulasan" class="hover:text-amber-400 transition">Ulasan</a>
+                <a href="https://maps.app.goo.gl/mCL6ZH2KV23WJKNg8?g_st=aw" target="_blank" rel="noopener noreferrer" 
+                   class="bg-amber-600 hover:bg-amber-500 text-white px-4 py-2 rounded-full font-semibold transition flex items-center gap-2 shadow-md">
+                    <i class="fa-solid fa-location-dot"></i> Petunjuk Arah
+                </a>
+            </div>
+
+            <!-- Mobile Action Button -->
+            <a href="https://maps.app.goo.gl/mCL6ZH2KV23WJKNg8?g_st=aw" target="_blank" rel="noopener noreferrer" 
+               class="md:hidden bg-amber-600 active:scale-95 text-white text-xs font-bold px-3.5 py-2 rounded-full flex items-center gap-1.5 shadow">
+                <i class="fa-solid fa-diamond-turn-right"></i> Rute Maps
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-bg text-white relative overflow-hidden">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-28 flex flex-col items-center text-center">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs sm:text-sm font-semibold mb-5">
+                <i class=""></i> Racikan Turun-Temurun Khas Wonogiri
+            </span>
+            <h1 class="font-serif-title text-3xl sm:text-5xl md:text-6xl font-extrabold leading-tight max-w-3xl mb-5">
+                Hangatnya Kuah Kaldu & Gurihnya <span class="text-amber-400">Bakso & Mie Ayam</span> Asli Wonogiri
+            </h1>
+            <p class="text-stone-200 text-sm sm:text-lg max-w-xl mb-8 leading-relaxed">
+                Nikmati bakso daging sapi pilihan yang kenyal, mie ayam bumbu rempah manis gurih, mie yamin legit, hingga soto wonogiri segar dengan harga ramah di kantong.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-3.5 w-full sm:w-auto justify-center">
+                <a href="https://maps.app.goo.gl/mCL6ZH2KV23WJKNg8?g_st=aw" target="_blank" rel="noopener noreferrer" 
+                   class="bg-amber-600 hover:bg-amber-500 active:scale-95 text-white font-bold px-7 py-3.5 rounded-full shadow-xl shadow-amber-950/50 transition flex items-center justify-center gap-2.5 text-base">
+                    <i class="fa-solid fa-map-location-dot text-lg"></i>
+                    Kunjungi Depot (Google Maps)
+                </a>
+                <a href="#menu" 
+                   class="bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/30 text-white font-semibold px-7 py-3.5 rounded-full transition flex items-center justify-center gap-2 text-base">
+                    <i class="fa-solid fa-utensils"></i>
+                    Lihat Daftar Menu
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Keunggulan Section -->
+    <section id="keunggulan" class="py-10 bg-white border-b border-stone-200/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+                <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-100 text-center">
+                    <div class="w-11 h-11 mx-auto mb-3 rounded-xl bg-amber-600/10 text-amber-700 flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <h3 class="font-bold text-stone-900 text-sm sm:text-base">Resep Asli Wonogiri</h3>
+                    <p class="text-xs text-stone-600 mt-1">Bumbu rempah otentik khas kampung halaman.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-100 text-center">
+                    <div class="w-11 h-11 mx-auto mb-3 rounded-xl bg-amber-600/10 text-amber-700 flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-drumstick-bite"></i>
+                    </div>
+                    <h3 class="font-bold text-stone-900 text-sm sm:text-base">Daging Sapi Pilihan</h3>
+                    <p class="text-xs text-stone-600 mt-1">Tekstur bakso padat, kenyal, dan berdaging.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-100 text-center">
+                    <div class="w-11 h-11 mx-auto mb-3 rounded-xl bg-amber-600/10 text-amber-700 flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-leaf"></i>
+                    </div>
+                    <h3 class="font-bold text-stone-900 text-sm sm:text-base">Bahan Segar Harian</h3>
+                    <p class="text-xs text-stone-600 mt-1">Sayuran segar & mie kenyal tanpa pengawet.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-100 text-center">
+                    <div class="w-11 h-11 mx-auto mb-3 rounded-xl bg-amber-600/10 text-amber-700 flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-wallet"></i>
+                    </div>
+                    <h3 class="font-bold text-stone-900 text-sm sm:text-base">Harga Bersahabat</h3>
+                    <p class="text-xs text-stone-600 mt-1">Porsi mengenyangkan pas untuk keluarga.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-14 sm:py-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="text-center max-w-2xl mx-auto mb-8">
+                <span class="text-amber-700 font-bold text-xs uppercase tracking-widest">Pilihan Favorit Pelanggan</span>
+                <h2 class="font-serif-title text-3xl sm:text-4xl font-extrabold text-stone-900 mt-1">Menu Spesial Depot</h2>
+                <p class="text-stone-600 text-sm sm:text-base mt-2">Disajikan hangat langsung saat dipesan. Pilih menu favorit Anda!</p>
+            </div>
+
+            <!-- Filter Tabs (Mobile Friendly Horizontal Scroll) -->
+            <div class="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-6">
+                <button onclick="filterMenu('semua', this)" class="menu-tab active bg-amber-600 text-white px-5 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition shadow-sm">
+                    Semua Menu
+                </button>
+                <button onclick="filterMenu('bakso', this)" class="menu-tab bg-white text-stone-700 hover:bg-amber-100 border border-stone-200 px-5 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition">
+                    Bakso Wonogiri
+                </button>
+                <button onclick="filterMenu('mie', this)" class="menu-tab bg-white text-stone-700 hover:bg-amber-100 border border-stone-200 px-5 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition">
+                    Mie Ayam & Yamin
+                </button>
+                <button onclick="filterMenu('soto', this)" class="menu-tab bg-white text-stone-700 hover:bg-amber-100 border border-stone-200 px-5 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition">
+                    Soto Wonogiri
+                </button>
+                <button onclick="filterMenu('minuman', this)" class="menu-tab bg-white text-stone-700 hover:bg-amber-100 border border-stone-200 px-5 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition">
+                    Minuman Segar
+                </button>
+            </div>
+
+            <!-- Menu Grid -->
+            <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                
+                <!-- Item 1: Bakso Wonogiri -->
+                <div class="menu-item bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md border border-stone-200/80 transition flex flex-col" data-category="bakso">
+                    <div class="relative h-52 overflow-hidden bg-stone-200">
+                        <img src="Bakso Wonogiri.jpeg" alt="Bakso Wonogiri" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 left-3 bg-red-600 text-white text-[11px] font-bold px-2.5 py-1 rounded-full shadow">
+                            <i class="fa-solid fa-star mr-1"></i> Best Seller
+                        </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start gap-2">
+                                <h3 class="font-bold text-lg text-stone-900">Bakso Wonogiri</h3>
+                                <span class="font-extrabold text-amber-700 text-base whitespace-nowrap"></span>
+                            </div>
+                            <p class="text-stone-600 text-xs sm:text-sm mt-2 leading-relaxed">
+                                Bakso urat besar dan bakso halus daging sapi asli khas Wonogiri dengan mie kuning, bihun, sawi hijau, dan kuah kaldu gurih.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between text-xs text-stone-500">
+                            <span><i class=""></i></span>
+                            <span class="text-emerald-700 font-semibold"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 2: Mie Ayam Wonogiri -->
+                <div class="menu-item bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md border border-stone-200/80 transition flex flex-col" data-category="mie">
+                    <div class="relative h-52 overflow-hidden bg-stone-200">
+                        <img src="Mie ayam wonogiri.jpeg" alt="Mie Ayam Wonogiri" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 left-3 bg-red-600 text-white text-[11px] font-bold px-2.5 py-1 rounded-full shadow">
+                            <i class="fa-solid fa-star mr-1"></i> Favorit
+                        </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start gap-2">
+                                <h3 class="font-bold text-lg text-stone-900">Mie Ayam Wonogiri</h3>
+                                <span class="font-extrabold text-amber-700 text-base whitespace-nowrap"></span>
+                            </div>
+                            <p class="text-stone-600 text-xs sm:text-sm mt-2 leading-relaxed">
+                                Mie kenyal dengan potongan ayam bumbu rempah khas Wonogiri, sawi hijau, pangsit rebus, kerupuk pangsit goreng, dan kuah kaldu terpisah.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between text-xs text-stone-500">
+                            <span><i class=""></i></span>
+                            <span class="text-emerald-700 font-semibold"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 3: Mie Yamin -->
+                <div class="menu-item bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md border border-stone-200/80 transition flex flex-col" data-category="mie">
+                    <div class="relative h-52 overflow-hidden bg-stone-200">
+                        <img src="Mie yamin.jpeg" alt="Mie Yamin" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 left-3 bg-amber-600 text-white text-[11px] font-bold px-2.5 py-1 rounded-full shadow">
+                            Spesial
+                        </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start gap-2">
+                                <h3 class="font-bold text-lg text-stone-900">Mie Yamin</h3>
+                                <span class="font-extrabold text-amber-700 text-base whitespace-nowrap"></span>
+                            </div>
+                            <p class="text-stone-600 text-xs sm:text-sm mt-2 leading-relaxed">
+                                Mie yamin manis gurih racikan kecap pilihan dengan taburan ayam cincang melimpah, bakso sapi, pangsit goreng, sawi, dan kuah kaldu hangat.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between text-xs text-stone-500">
+                            <span><i class=""></i></span>
+                            <span class="text-emerald-700 font-semibold"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 4: Soto Wonogiri -->
+                <div class="menu-item bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md border border-stone-200/80 transition flex flex-col" data-category="soto">
+                    <div class="relative h-52 overflow-hidden bg-stone-200">
+                        <img src="Soto wonogiri.jpeg" alt="Soto Wonogiri" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start gap-2">
+                                <h3 class="font-bold text-lg text-stone-900">Soto Wonogiri</h3>
+                                <span class="font-extrabold text-amber-700 text-base whitespace-nowrap"></span>
+                            </div>
+                            <p class="text-stone-600 text-xs sm:text-sm mt-2 leading-relaxed">
+                                Kuah soto bening beraroma rempah segar dengan potongan daging sapi empuk, soun, tauge segar, taburan bawang goreng, dan jeruk nipis.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between text-xs text-stone-500">
+                            <span><i class=""></i></span>
+                            <span class="text-emerald-700 font-semibold"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 5: Minuman Teh -->
+                <div class="menu-item bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md border border-stone-200/80 transition flex flex-col" data-category="minuman">
+                    <div class="relative h-52 overflow-hidden bg-stone-200">
+                        <img src="minuman Teh.jpeg" alt="Minuman Teh" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start gap-2">
+                                <h3 class="font-bold text-lg text-stone-900">Minuman Teh</h3>
+                                <span class="font-extrabold text-amber-700 text-base whitespace-nowrap"></span>
+                            </div>
+                            <p class="text-stone-600 text-xs sm:text-sm mt-2 leading-relaxed">
+                                Teh seduh wangi khas angkringan dengan gula batu atau gula pasir pilihan. Tersedia sajian Es Teh segar maupun Teh Hangat.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between text-xs text-stone-500">
+                            <span><i class=""></i> Es / Hangat</span>
+                            <span class="text-emerald-700 font-semibold"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 6: Minuman Jeruk -->
+                <div class="menu-item bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md border border-stone-200/80 transition flex flex-col" data-category="minuman">
+                    <div class="relative h-52 overflow-hidden bg-stone-200">
+                        <img src="minuman Jeruk.jpeg" alt="Minuman Jeruk" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start gap-2">
+                                <h3 class="font-bold text-lg text-stone-900">Minuman Jeruk</h3>
+                                <span class="font-extrabold text-amber-700 text-base whitespace-nowrap"></span>
+                            </div>
+                            <p class="text-stone-600 text-xs sm:text-sm mt-2 leading-relaxed">
+                                Perasan jeruk segar asli kaya vitamin C. Cocok dinikmati dingin dengan es batu (Es Jeruk) maupun Jeruk Hangat.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between text-xs text-stone-500">
+                            <span><i class=""></i> Es / Hangat</span>
+                            <span class="text-emerald-700 font-semibold"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 7: Kopi -->
+                <div class="menu-item bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md border border-stone-200/80 transition flex flex-col" data-category="minuman">
+                    <div class="relative h-52 overflow-hidden bg-stone-200">
+                        <img src="Kopi.jpeg" alt="Kopi" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start gap-2">
+                                <h3 class="font-bold text-lg text-stone-900">Kopi</h3>
+                                <span class="font-extrabold text-amber-700 text-base whitespace-nowrap"></span>
+                            </div>
+                            <p class="text-stone-600 text-xs sm:text-sm mt-2 leading-relaxed">
+                                Kopi hitam seduh panas dengan aroma kopi pilihan yang mantap, pas untuk teman bersantai setelah menyantap hidangan.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between text-xs text-stone-500">
+                            <span><i class=""></i> kopi hitam / kopi susu</span>
+                            <span class="text-emerald-700 font-semibold"></span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Promo / Ajakan Berkunjung Banner -->
+    <section class="py-10 px-4 sm:px-6">
+        <div class="max-w-5xl mx-auto bg-gradient-to-r from-amber-700 to-orange-800 rounded-3xl p-6 sm:p-10 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="text-center md:text-left">
+                <span class="inline-block bg-white/20 text-amber-100 text-xs font-bold px-3 py-1 rounded-full mb-2">
+                    Makan di Tempat & Bungkus
+                </span>
+                <h2 class="font-serif-title text-2xl sm:text-3xl font-bold">Lapar Melanda? Mampir Sekarang!</h2>
+                <p class="text-amber-100 text-sm sm:text-base mt-1.5 max-w-lg">
+                    Ajak keluarga, teman, atau rekan kerja menikmati semangkuk bakso dan mie ayam hangat khas Wonogiri di tempat kami.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lokasi & Jam Operasional -->
+    <section id="lokasi" class="py-14 sm:py-20 bg-stone-900 text-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+                <div class="order-2 lg:order-1">
+                    <span class="text-amber-400 font-bold text-xs uppercase tracking-widest">Temukan Kami</span>
+                    <h2 class="font-serif-title text-3xl sm:text-4xl font-bold mt-1 mb-4">Lokasi & Jam Buka Depot</h2>
+                    <p class="text-stone-300 text-sm sm:text-base mb-6 leading-relaxed">
+                        Lokasi mudah dijangkau dan nyaman untuk makan bersama keluarga.
+                    </p>
+
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4 bg-stone-800/80 p-4 rounded-2xl border border-stone-700">
+                            <div class="w-10 h-10 rounded-xl bg-amber-600/20 text-amber-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-clock text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-sm sm:text-base">Jam Operasional</h4>
+                                <p class="text-stone-300 text-xs sm:text-sm mt-0.5">Setiap Hari: 09.00 – 21.00 WIB</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visual Card Maps (Di Sebelah Kanan pada Layar Besar) -->
+                <div class="order-1 lg:order-2 bg-stone-800 rounded-3xl p-6 sm:p-8 border border-stone-700 text-center relative overflow-hidden">
+                    <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-amber-600/20 border-2 border-amber-500 flex items-center justify-center text-amber-400 text-3xl animate-bounce">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <h3 class="font-serif-title text-2xl font-bold text-white mb-2">Depot Makan Khas Wonogiri</h3>
+                    <p class="text-stone-400 text-sm mb-6">Bakso Wonogiri • Mie Ayam Wonogiri • Mie Yamin • Soto Wonogiri • Minuman</p>
+                    <div class="bg-stone-900/90 rounded-2xl p-4 border border-stone-700/80 mb-6 text-left text-xs sm:text-sm text-stone-300 space-y-2">
+                        <div class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-circle-check text-emerald-400"></i>
+                            <span>Area makan bersih & nyaman</span>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-circle-check text-emerald-400"></i>
+                            <span>Bisa makan di tempat atau dibungkus (Takeaway)</span>
+                        </div>
+                    </div>
+                    <a href="https://maps.app.goo.gl/mCL6ZH2KV23WJKNg8?g_st=aw" target="_blank" rel="noopener noreferrer" 
+                       class="block w-full py-3.5 px-5 rounded-xl bg-white text-stone-900 hover:bg-amber-400 hover:text-stone-950 font-bold transition text-sm">
+                        Klik di Sini untuk Buka Peta <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ulasan Pengunjung & Foto QR (Di Akhir Setelah Jam Operasional) -->
+    <section id="ulasan" class="py-14 sm:py-20 bg-white border-t border-stone-200/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-amber-700 font-bold text-xs uppercase tracking-widest">Ulasan Pelanggan</span>
+                <h2 class="font-serif-title text-3xl sm:text-4xl font-extrabold text-stone-900 mt-1">Apa Kata Pengunjung?</h2>
+                <p class="text-stone-600 text-sm sm:text-base mt-2">
+                    Terima kasih atas kunjungan dan cerita manis Anda di Depot Makan Khas Wonogiri.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
+                <!-- Daftar Kartu Ulasan Pengunjung -->
+                <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="bg-amber-50/50 border border-amber-100 rounded-2xl p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="flex text-amber-400 text-xs gap-0.5">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                                <span class="text-[11px] font-semibold text-stone-500 bg-white px-2.5 py-0.5 rounded-full border border-stone-200">Pengunjung</span>
+                            </div>
+                            <p class="text-stone-700 text-xs sm:text-sm leading-relaxed">
+                                "Baksonya kerasa banget daging sapinya, kuah kaldunya gurih dan hangat. Mie ayam wonogirinya juga mantap, bumbunya pas!"
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-amber-200/60 flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-full bg-amber-600 text-white font-bold text-xs flex items-center justify-center">R</div>
+                            <div>
+                                <p class="font-bold text-stone-900 text-xs">Rudi Hartono</p>
+                                <p class="text-[11px] text-stone-500">Pelanggan Setia</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-amber-50/50 border border-amber-100 rounded-2xl p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="flex text-amber-400 text-xs gap-0.5">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                                <span class="text-[11px] font-semibold text-stone-500 bg-white px-2.5 py-0.5 rounded-full border border-stone-200">Pengunjung</span>
+                            </div>
+                            <p class="text-stone-700 text-xs sm:text-sm leading-relaxed">
+                                "Mie yaminnya manis gurih legit, pangsit gorengnya renyah. Tempatnya nyaman buat makan bareng keluarga."
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-amber-200/60 flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-full bg-amber-700 text-white font-bold text-xs flex items-center justify-center">D</div>
+                            <div>
+                                <p class="font-bold text-stone-900 text-xs">Dewi Lestari</p>
+                                <p class="text-[11px] text-stone-500">Pelanggan Setia</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-amber-50/50 border border-amber-100 rounded-2xl p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="flex text-amber-400 text-xs gap-0.5">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                                <span class="text-[11px] font-semibold text-stone-500 bg-white px-2.5 py-0.5 rounded-full border border-stone-200">Pengunjung</span>
+                            </div>
+                            <p class="text-stone-700 text-xs sm:text-sm leading-relaxed">
+                                "Soto wonogirinya segar banget, kuahnya bening dan dagingnya empuk. Cocok buat makan siang atau malam."
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-amber-200/60 flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-full bg-orange-700 text-white font-bold text-xs flex items-center justify-center">A</div>
+                            <div>
+                                <p class="font-bold text-stone-900 text-xs">Agus Setiawan</p>
+                                <p class="text-[11px] text-stone-500">Pelanggan Setia</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-amber-50/50 border border-amber-100 rounded-2xl p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="flex text-amber-400 text-xs gap-0.5">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                                <span class="text-[11px] font-semibold text-stone-500 bg-white px-2.5 py-0.5 rounded-full border border-stone-200">Pengunjung</span>
+                            </div>
+                            <p class="text-stone-700 text-xs sm:text-sm leading-relaxed">
+                                "Pelayanan ramah dan cepat. Es jeruk dan tehnya menyegarkan, pasti bakal balik lagi ke sini."
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-amber-200/60 flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-full bg-stone-800 text-white font-bold text-xs flex items-center justify-center">N</div>
+                            <div>
+                                <p class="font-bold text-stone-900 text-xs">Nadia Putri</p>
+                                <p class="text-[11px] text-stone-500">Pelanggan Setia</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Foto QR Saja (Tanpa Tambahan Link Google Maps) -->
+                <div class="bg-white rounded-3xl p-3 border border-stone-200 shadow-md overflow-hidden">
+                    <img src="QR ulasan.png" alt="QR Ulasan" class="w-full h-auto rounded-2xl object-contain mx-auto">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-stone-950 text-stone-400 py-8 pb-24 md:pb-8 border-t border-stone-800 text-center text-xs sm:text-sm">
+        <div class="max-w-6xl mx-auto px-4">
+            <p class="font-semibold text-stone-200">Depot Makan Khas Wonogiri</p>
+            <p class="mt-1">Spesialis Bakso Wonogiri, Mie Ayam Wonogiri, Mie Yamin, Soto Wonogiri & Aneka Minuman</p>
+            <p class="mt-4 text-stone-500">&copy; 2026 Depot Makan Khas Wonogiri. Selamat Menikmati!</p>
+        </div>
+    </footer>
+
+    <!-- Floating Bottom Bar Khusus Pengguna HP -->
+    <div class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-white/95 backdrop-blur-md border-t border-stone-200 px-4 py-3 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] flex items-center justify-between gap-3">
+        <a href="#menu" class="flex-1 py-2.5 px-3 rounded-xl bg-stone-100 text-stone-800 font-bold text-xs text-center flex items-center justify-center gap-1.5 active:scale-95 transition">
+            <i class="fa-solid fa-book-open text-amber-600"></i> Lihat Menu
+        </a>
+        <a href="https://maps.app.goo.gl/mCL6ZH2KV23WJKNg8?g_st=aw" target="_blank" rel="noopener noreferrer" 
+           class="flex-[1.4] py-2.5 px-4 rounded-xl bg-amber-600 text-white font-bold text-xs text-center flex items-center justify-center gap-1.5 shadow-md active:scale-95 transition">
+            <i class="fa-solid fa-location-dot"></i> Datang ke Depot (Maps)
+        </a>
+    </div>
+
+    <!-- Script Filter Kategori Menu -->
+    <script>
+        function filterMenu(category, btnElement) {
+            const tabs = document.querySelectorAll('.menu-tab');
+            tabs.forEach(tab => {
+                tab.classList.remove('bg-amber-600', 'text-white', 'shadow-sm');
+                tab.classList.add('bg-white', 'text-stone-700', 'border', 'border-stone-200');
+            });
+            btnElement.classList.remove('bg-white', 'text-stone-700', 'border', 'border-stone-200');
+            btnElement.classList.add('bg-amber-600', 'text-white', 'shadow-sm');
+
+            const items = document.querySelectorAll('.menu-item');
+            items.forEach(item => {
+                if (category === 'semua' || item.getAttribute('data-category') === category) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
