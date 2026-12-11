@@ -33,14 +33,14 @@
 
     <!-- Navbar -->
     <nav class="sticky top-0 z-50 bg-stone-950/95 backdrop-blur-md text-white border-b border-amber-900/40 shadow-lg">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-            <a href="#" class="flex items-center gap-2.5">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+            <a href="#" class="flex items-center gap-2 shrink-0">
                 <span class="w-9 h-9 rounded-full bg-amber-600 flex items-center justify-center text-white font-bold text-lg shadow">
                     <i class="fa-solid fa-bowl-food"></i>
                 </span>
                 <div>
-                    <span class="font-serif-title font-bold text-lg tracking-wide text-amber-400 block leading-none">Depot Wonogiri</span>
-                    <span class="text-[10px] uppercase tracking-widest text-stone-300">Asli Cita Rasa Nusantara</span>
+                    <span class="font-serif-title font-bold text-base sm:text-lg tracking-wide text-amber-400 block leading-none">Depot Wonogiri</span>
+                    <span class="text-[9px] sm:text-[10px] uppercase tracking-widest text-stone-300">Asli Cita Rasa Nusantara</span>
                 </div>
             </a>
 
@@ -56,11 +56,17 @@
                 </a>
             </div>
 
-            <!-- Mobile Action Button -->
-            <a href="https://maps.app.goo.gl/mCL6ZH2KV23WJKNg8?g_st=aw" target="_blank" rel="noopener noreferrer" 
-               class="md:hidden bg-amber-600 active:scale-95 text-white text-xs font-bold px-3.5 py-2 rounded-full flex items-center gap-1.5 shadow">
-                <i class="fa-solid fa-diamond-turn-right"></i> Rute Maps
-            </a>
+            <!-- Mobile Action Buttons -->
+            <div class="flex md:hidden items-center gap-1.5 shrink-0">
+                <a href="#menu" 
+                   class="bg-stone-800 hover:bg-stone-700 active:scale-95 text-amber-300 border border-stone-700 text-[11px] font-bold px-2.5 py-2 rounded-full flex items-center gap-1 transition">
+                    <i class="fa-solid fa-utensils"></i> Lihat Menu
+                </a>
+                <a href="https://maps.app.goo.gl/mCL6ZH2KV23WJKNg8?g_st=aw" target="_blank" rel="noopener noreferrer" 
+                   class="bg-amber-600 active:scale-95 text-white text-[11px] font-bold px-3 py-2 rounded-full flex items-center gap-1 shadow">
+                    <i class="fa-solid fa-diamond-turn-right"></i> Maps
+                </a>
+            </div>
         </div>
     </nav>
 
@@ -344,11 +350,12 @@
     <section id="lokasi" class="py-14 sm:py-20 bg-stone-900 text-white">
         <div class="max-w-6xl mx-auto px-4 sm:px-6">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
-                <div class="order-2 lg:order-1">
+                <!-- Di HP tampil di atas (jam operasional), kotak Depot di bawah jam operasional; di Desktop kotak Depot di kanan -->
+                <div class="lg:order-1">
                     <span class="text-amber-400 font-bold text-xs uppercase tracking-widest">Temukan Kami</span>
                     <h2 class="font-serif-title text-3xl sm:text-4xl font-bold mt-1 mb-4">Lokasi & Jam Buka Depot</h2>
                     <p class="text-stone-300 text-sm sm:text-base mb-6 leading-relaxed">
-                        Lokasi mudah dijangkau dan nyaman untuk makan bersama keluarga.
+                        Lokasi mudah dijangkau dan nyaman untuk makan bersama keluarga. Klik tombol navigasi di bawah untuk langsung diarahkan melalui Google Maps di HP Anda.
                     </p>
 
                     <div class="space-y-4">
@@ -364,8 +371,8 @@
                     </div>
                 </div>
 
-                <!-- Visual Card Maps (Di Sebelah Kanan pada Layar Besar) -->
-                <div class="order-1 lg:order-2 bg-stone-800 rounded-3xl p-6 sm:p-8 border border-stone-700 text-center relative overflow-hidden">
+                <!-- Visual Card Maps (Di bawah Jam Operasional pada HP, di Sebelah Kanan pada Desktop) -->
+                <div class="lg:order-2 bg-stone-800 rounded-3xl p-6 sm:p-8 border border-stone-700 text-center relative overflow-hidden">
                     <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-amber-600/20 border-2 border-amber-500 flex items-center justify-center text-amber-400 text-3xl animate-bounce">
                         <i class="fa-solid fa-location-dot"></i>
                     </div>
@@ -498,24 +505,13 @@
     </section>
 
     <!-- Footer -->
-    <footer class="bg-stone-950 text-stone-400 py-8 pb-24 md:pb-8 border-t border-stone-800 text-center text-xs sm:text-sm">
+    <footer class="bg-stone-950 text-stone-400 py-8 border-t border-stone-800 text-center text-xs sm:text-sm">
         <div class="max-w-6xl mx-auto px-4">
             <p class="font-semibold text-stone-200">Depot Makan Khas Wonogiri</p>
             <p class="mt-1">Spesialis Bakso Wonogiri, Mie Ayam Wonogiri, Mie Yamin, Soto Wonogiri & Aneka Minuman</p>
             <p class="mt-4 text-stone-500">&copy; 2026 Depot Makan Khas Wonogiri. Selamat Menikmati!</p>
         </div>
     </footer>
-
-    <!-- Floating Bottom Bar Khusus Pengguna HP -->
-    <div class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-white/95 backdrop-blur-md border-t border-stone-200 px-4 py-3 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] flex items-center justify-between gap-3">
-        <a href="#menu" class="flex-1 py-2.5 px-3 rounded-xl bg-stone-100 text-stone-800 font-bold text-xs text-center flex items-center justify-center gap-1.5 active:scale-95 transition">
-            <i class="fa-solid fa-book-open text-amber-600"></i> Lihat Menu
-        </a>
-        <a href="https://maps.app.goo.gl/mCL6ZH2KV23WJKNg8?g_st=aw" target="_blank" rel="noopener noreferrer" 
-           class="flex-[1.4] py-2.5 px-4 rounded-xl bg-amber-600 text-white font-bold text-xs text-center flex items-center justify-center gap-1.5 shadow-md active:scale-95 transition">
-            <i class="fa-solid fa-location-dot"></i> Datang ke Depot (Maps)
-        </a>
-    </div>
 
     <!-- Script Filter Kategori Menu -->
     <script>
