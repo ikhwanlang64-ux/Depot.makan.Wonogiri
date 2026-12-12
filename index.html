@@ -27,6 +27,17 @@
             -ms-overflow-style: none;
             scrollbar-width: none;
         }
+        .ulasan-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .ulasan-scroll::-webkit-scrollbar-track {
+            background: #fef3c7;
+            border-radius: 9999px;
+        }
+        .ulasan-scroll::-webkit-scrollbar-thumb {
+            background: #d97706;
+            border-radius: 9999px;
+        }
     </style>
 </head>
 <body class="bg-amber-50/40 text-stone-800 antialiased selection:bg-amber-600 selection:text-white">
@@ -45,14 +56,18 @@
             </a>
 
             <!-- Desktop Nav -->
-            <div class="hidden md:flex items-center gap-7 text-sm font-medium">
+            <div class="hidden md:flex items-center gap-6 text-sm font-medium">
                 <a href="#keunggulan" class="hover:text-amber-400 transition">Keunggulan</a>
                 <a href="#menu" class="hover:text-amber-400 transition">Daftar Menu</a>
                 <a href="#lokasi" class="hover:text-amber-400 transition">Lokasi & Jam Buka</a>
                 <a href="#ulasan" class="hover:text-amber-400 transition">Ulasan</a>
+                <a href="#menu" 
+                   class="bg-stone-800 hover:bg-stone-700 text-amber-300 border border-stone-700 px-3.5 py-2 rounded-full font-semibold transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-utensils"></i> Lihat Menu
+                </a>
                 <a href="https://maps.app.goo.gl/mCL6ZH2KV23WJKNg8?g_st=aw" target="_blank" rel="noopener noreferrer" 
                    class="bg-amber-600 hover:bg-amber-500 text-white px-4 py-2 rounded-full font-semibold transition flex items-center gap-2 shadow-md">
-                    <i class="fa-solid fa-location-dot"></i> Petunjuk Arah
+                    <i class="fa-solid fa-location-dot"></i> Maps
                 </a>
             </div>
 
@@ -408,92 +423,395 @@
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
-                <!-- Daftar Kartu Ulasan Pengunjung -->
-                <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div class="bg-amber-50/50 border border-amber-100 rounded-2xl p-5 flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center justify-between mb-3">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+                <!-- Daftar Ulasan Satu Baris: 2 Tampil Awal, Ulasan ke-3 dst Bisa Di-scroll ke Bawah (Total 20 Ulasan) -->
+                <div class="lg:col-span-2">
+                    <div class="ulasan-scroll max-h-[268px] overflow-y-auto pr-2 space-y-3.5">
+                        
+                        <!-- Ulasan 1 -->
+                        <div class="bg-amber-50/60 border border-amber-200/80 rounded-2xl p-4 sm:p-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-8 h-8 rounded-full bg-amber-600 text-white font-bold text-xs flex items-center justify-center shrink-0">R</div>
+                                    <div>
+                                        <p class="font-bold text-stone-900 text-xs sm:text-sm leading-tight">Siwi Titian</p>
+                                        <p class="text-[11px] text-stone-500">Pengunjung</p>
+                                    </div>
+                                </div>
                                 <div class="flex text-amber-400 text-xs gap-0.5">
                                     <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
                                 </div>
-                                <span class="text-[11px] font-semibold text-stone-500 bg-white px-2.5 py-0.5 rounded-full border border-stone-200">Pengunjung</span>
                             </div>
                             <p class="text-stone-700 text-xs sm:text-sm leading-relaxed">
-                                "Baksonya kerasa banget daging sapinya, kuah kaldunya gurih dan hangat. Mie ayam wonogirinya juga mantap, bumbunya pas!"
+                                "Baksonya enak, pelayanan full senyum..."
                             </p>
                         </div>
-                        <div class="mt-4 pt-3 border-t border-amber-200/60 flex items-center gap-2.5">
-                            <div class="w-8 h-8 rounded-full bg-amber-600 text-white font-bold text-xs flex items-center justify-center">R</div>
-                            <div>
-                                <p class="font-bold text-stone-900 text-xs">Rudi Hartono</p>
-                                <p class="text-[11px] text-stone-500">Pelanggan Setia</p>
-                            </div>
-                        </div>
-                    </div>
 
-                    <div class="bg-amber-50/50 border border-amber-100 rounded-2xl p-5 flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center justify-between mb-3">
+                        <!-- Ulasan 2 -->
+                        <div class="bg-amber-50/60 border border-amber-200/80 rounded-2xl p-4 sm:p-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-8 h-8 rounded-full bg-amber-700 text-white font-bold text-xs flex items-center justify-center shrink-0">D</div>
+                                    <div>
+                                        <p class="font-bold text-stone-900 text-xs sm:text-sm leading-tight">Dewi Lestari</p>
+                                        <p class="text-[11px] text-stone-500">Pengunjung</p>
+                                    </div>
+                                </div>
                                 <div class="flex text-amber-400 text-xs gap-0.5">
                                     <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
                                 </div>
-                                <span class="text-[11px] font-semibold text-stone-500 bg-white px-2.5 py-0.5 rounded-full border border-stone-200">Pengunjung</span>
                             </div>
                             <p class="text-stone-700 text-xs sm:text-sm leading-relaxed">
                                 "Mie yaminnya manis gurih legit, pangsit gorengnya renyah. Tempatnya nyaman buat makan bareng keluarga."
                             </p>
                         </div>
-                        <div class="mt-4 pt-3 border-t border-amber-200/60 flex items-center gap-2.5">
-                            <div class="w-8 h-8 rounded-full bg-amber-700 text-white font-bold text-xs flex items-center justify-center">D</div>
-                            <div>
-                                <p class="font-bold text-stone-900 text-xs">Dewi Lestari</p>
-                                <p class="text-[11px] text-stone-500">Pelanggan Setia</p>
-                            </div>
-                        </div>
-                    </div>
 
-                    <div class="bg-amber-50/50 border border-amber-100 rounded-2xl p-5 flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center justify-between mb-3">
+                        <!-- Ulasan 3 -->
+                        <div class="bg-amber-50/40 border border-amber-100 rounded-2xl p-4 sm:p-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-8 h-8 rounded-full bg-orange-700 text-white font-bold text-xs flex items-center justify-center shrink-0">A</div>
+                                    <div>
+                                        <p class="font-bold text-stone-900 text-xs sm:text-sm leading-tight">Raya Kenzie</p>
+                                        <p class="text-[11px] text-stone-500">Pengunjung</p>
+                                    </div>
+                                </div>
                                 <div class="flex text-amber-400 text-xs gap-0.5">
                                     <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
                                 </div>
-                                <span class="text-[11px] font-semibold text-stone-500 bg-white px-2.5 py-0.5 rounded-full border border-stone-200">Pengunjung</span>
                             </div>
                             <p class="text-stone-700 text-xs sm:text-sm leading-relaxed">
-                                "Soto wonogirinya segar banget, kuahnya bening dan dagingnya empuk. Cocok buat makan siang atau malam."
+                                "Enak bgt, Rekomendasi hidangan Mie Ayam Ceker Harapan Jaya, Mie Ayam Kepala Harapan Jaya"
                             </p>
                         </div>
-                        <div class="mt-4 pt-3 border-t border-amber-200/60 flex items-center gap-2.5">
-                            <div class="w-8 h-8 rounded-full bg-orange-700 text-white font-bold text-xs flex items-center justify-center">A</div>
-                            <div>
-                                <p class="font-bold text-stone-900 text-xs">Agus Setiawan</p>
-                                <p class="text-[11px] text-stone-500">Pelanggan Setia</p>
-                            </div>
-                        </div>
-                    </div>
 
-                    <div class="bg-amber-50/50 border border-amber-100 rounded-2xl p-5 flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center justify-between mb-3">
+                        <!-- Ulasan 4 -->
+                        <div class="bg-amber-50/40 border border-amber-100 rounded-2xl p-4 sm:p-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-8 h-8 rounded-full bg-stone-800 text-white font-bold text-xs flex items-center justify-center shrink-0">N</div>
+                                    <div>
+                                        <p class="font-bold text-stone-900 text-xs sm:text-sm leading-tight">Nadia Putri</p>
+                                        <p class="text-[11px] text-stone-500">Pengunjung</p>
+                                    </div>
+                                </div>
                                 <div class="flex text-amber-400 text-xs gap-0.5">
                                     <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
                                 </div>
-                                <span class="text-[11px] font-semibold text-stone-500 bg-white px-2.5 py-0.5 rounded-full border border-stone-200">Pengunjung</span>
                             </div>
                             <p class="text-stone-700 text-xs sm:text-sm leading-relaxed">
                                 "Pelayanan ramah dan cepat. Es jeruk dan tehnya menyegarkan, pasti bakal balik lagi ke sini."
                             </p>
                         </div>
-                        <div class="mt-4 pt-3 border-t border-amber-200/60 flex items-center gap-2.5">
-                            <div class="w-8 h-8 rounded-full bg-stone-800 text-white font-bold text-xs flex items-center justify-center">N</div>
-                            <div>
-                                <p class="font-bold text-stone-900 text-xs">Nadia Putri</p>
-                                <p class="text-[11px] text-stone-500">Pelanggan Setia</p>
+
+                        <!-- Ulasan 5 -->
+                        <div class="bg-amber-50/40 border border-amber-100 rounded-2xl p-4 sm:p-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-8 h-8 rounded-full bg-amber-800 text-white font-bold text-xs flex items-center justify-center shrink-0">B</div>
+                                    <div>
+                                        <p class="font-bold text-stone-900 text-xs sm:text-sm leading-tight">Bambang Wijaya</p>
+                                        <p class="text-[11px] text-stone-500">Pengunjung</p>
+                                    </div>
+                                </div>
+                                <div class="flex text-amber-400 text-xs gap-0.5">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
                             </div>
+                            <p class="text-stone-700 text-xs sm:text-sm leading-relaxed">
+                                "mantap👍🏻"
+                            </p>
                         </div>
+
+                        <!-- Ulasan 6 -->
+                        <div class="bg-amber-50/40 border border-amber-100 rounded-2xl p-4 sm:p-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-8 h-8 rounded-full bg-orange-800 text-white font-bold text-xs flex items-center justify-center shrink-0">S</div>
+                                    <div>
+                                        <p class="font-bold text-stone-900 text-xs sm:text-sm leading-tight">Siti Rahmawati</p>
+                                        <p class="text-[11px] text-stone-500">Pengunjung</p>
+                                    </div>
+                                </div>
+                                <div class="flex text-amber-400 text-xs gap-0.5">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                            <p class="text-stone-700 text-xs sm:text-sm leading-relaxed">
+                                "Porsinya pas dan mengenyangkan. Anak-anak suka banget sama mie ayam dan es tehnya."
+                            </p>
+                        </div>
+
+                        <!-- Ulasan 7 -->
+                        <div class="bg-amber-50/40 border border-amber-100 rounded-2xl p-4 sm:p-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-8 h-8 rounded-full bg-stone-700 text-white font-bold text-xs flex items-center justify-center shrink-0">F</div>
+                                    <div>
+                                        <p class="font-bold text-stone-900 text-xs sm:text-sm leading-tight">Fajar Nugroho</p>
+                                        <p class="text-[11px] text-stone-500">Pengunjung</p>
+                                    </div>
+                                </div>
+                                <div class="flex text-amber-400 text-xs gap-0.5">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                            <p class="text-stone-700 text-xs sm:text-sm leading-relaxed">
+                                "Bisa bungkus buat dibawa pulang dengan rapi. Mie yamin dan sotonya tetap nikmat saat disantap di rumah."
+                            </p>
+                        </div>
+
+                        <!-- Ulasan 8 -->
+                        <div class="bg-amber-50/40 border border-amber-100 rounded-2xl p-4 sm:p-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-8 h-8 rounded-full bg-amber-600 text-white font-bold text-xs flex items-center justify-center shrink-0">H</div>
+                                    <div>
+                                        <p class="font-bold text-stone-900 text-xs sm:text-sm leading-tight">Lantip Meliana Pancarani</p>
+                                        <p class="text-[11px] text-stone-500">Pengunjung</p>
+                                    </div>
+                                </div>
+                                <div class="flex text-amber-400 text-xs gap-0.5">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                            <p class="text-stone-700 text-xs sm:text-sm leading-relaxed">
+                                "Bakso enaaak sekali empuk, Mi ayam bakso 12k, Penjual ramah sekali"
+                            </p>
+                        </div>
+
+                        <!-- Ulasan 9 -->
+                        <div class="bg-amber-50/40 border border-amber-100 rounded-2xl p-4 sm:p-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-8 h-8 rounded-full bg-amber-700 text-white font-bold text-xs flex items-center justify-center shrink-0">W</div>
+                                    <div>
+                                        <p class="font-bold text-stone-900 text-xs sm:text-sm leading-tight">Wahyu Hidayat</p>
+                                        <p class="text-[11px] text-stone-500">Pengunjung</p>
+                                    </div>
+                                </div>
+                                <div class="flex text-amber-400 text-xs gap-0.5">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                            <p class="text-stone-700 text-xs sm:text-sm leading-relaxed">
+                                "Harga ramah di kantong tapi kualitas rasa tetap terjaga. Sering mampir ke sini kalau lagi lewat."
+                            </p>
+                        </div>
+
+                        <!-- Ulasan 10 -->
+                        <div class="bg-amber-50/40 border border-amber-100 rounded-2xl p-4 sm:p-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-8 h-8 rounded-full bg-orange-700 text-white font-bold text-xs flex items-center justify-center shrink-0">L</div>
+                                    <div>
+                                        <p class="font-bold text-stone-900 text-xs sm:text-sm leading-tight">Arnold Matthew</p>
+                                        <p class="text-[11px] text-stone-500">Pengunjung</p>
+                                    </div>
+                                </div>
+                                <div class="flex text-amber-400 text-xs gap-0.5">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                            <p class="text-stone-700 text-xs sm:text-sm leading-relaxed">
+                                "Soto ayam kampung enak"
+                            </p>
+                        </div>
+
+                        <!-- Ulasan 11 -->
+                        <div class="bg-amber-50/40 border border-amber-100 rounded-2xl p-4 sm:p-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-8 h-8 rounded-full bg-stone-800 text-white font-bold text-xs flex items-center justify-center shrink-0">T</div>
+                                    <div>
+                                        <p class="font-bold text-stone-900 text-xs sm:text-sm leading-tight">Teguh Santoso</p>
+                                        <p class="text-[11px] text-stone-500">Pengunjung</p>
+                                    </div>
+                                </div>
+                                <div class="flex text-amber-400 text-xs gap-0.5">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                            <p class="text-stone-700 text-xs sm:text-sm leading-relaxed">
+                                "Kuah sotonya harum rempah dan segar setelah dikasih perasan jeruk nipis. Mantap pokoknya!"
+                            </p>
+                        </div>
+
+                        <!-- Ulasan 12 -->
+                        <div class="bg-amber-50/40 border border-amber-100 rounded-2xl p-4 sm:p-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-8 h-8 rounded-full bg-amber-800 text-white font-bold text-xs flex items-center justify-center shrink-0">Y</div>
+                                    <div>
+                                        <p class="font-bold text-stone-900 text-xs sm:text-sm leading-tight">PENJAGA LAWU UTARA</p>
+                                        <p class="text-[11px] text-stone-500">Pengunjung</p>
+                                    </div>
+                                </div>
+                                <div class="flex text-amber-400 text-xs gap-0.5">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                            <p class="text-stone-700 text-xs sm:text-sm leading-relaxed">
+                                "Jossss"
+                            </p>
+                        </div>
+
+                        <!-- Ulasan 13 -->
+                        <div class="bg-amber-50/40 border border-amber-100 rounded-2xl p-4 sm:p-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-8 h-8 rounded-full bg-orange-800 text-white font-bold text-xs flex items-center justify-center shrink-0">E</div>
+                                    <div>
+                                        <p class="font-bold text-stone-900 text-xs sm:text-sm leading-tight">Ratih Widya</p>
+                                        <p class="text-[11px] text-stone-500">Pengunjung</p>
+                                    </div>
+                                </div>
+                                <div class="flex text-amber-400 text-xs gap-0.5">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                            <p class="text-stone-700 text-xs sm:text-sm leading-relaxed">
+                                "Yang diwilayah barat, boleh dicoba sendiri ya... menunya banyak, soto kwali, soto daging, bakso, bakso ceker, miayam ori,miayam bakso kecil, miayam bakso besar, miayam ceker, dll. Tempat bersih rapi, Pelayanan ramah sekali, slogan khas dari warung ini "terimakasih ditunggu kedatangannya lagi" 😁👍👍, Harga pas dikantong, Mulai dari 8k"
+                            </p>
+                        </div>
+
+                        <!-- Ulasan 14 -->
+                        <div class="bg-amber-50/40 border border-amber-100 rounded-2xl p-4 sm:p-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-8 h-8 rounded-full bg-stone-700 text-white font-bold text-xs flex items-center justify-center shrink-0">M</div>
+                                    <div>
+                                        <p class="font-bold text-stone-900 text-xs sm:text-sm leading-tight">Maya Anggraini</p>
+                                        <p class="text-[11px] text-stone-500">Pengunjung</p>
+                                    </div>
+                                </div>
+                                <div class="flex text-amber-400 text-xs gap-0.5">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                            <p class="text-stone-700 text-xs sm:text-sm leading-relaxed">
+                                "Es tehnya wangi dan nggak kemanisan. Cocok banget buat pendamping makan bakso pedas."
+                            </p>
+                        </div>
+
+                        <!-- Ulasan 15 -->
+                        <div class="bg-amber-50/40 border border-amber-100 rounded-2xl p-4 sm:p-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-8 h-8 rounded-full bg-amber-600 text-white font-bold text-xs flex items-center justify-center shrink-0">D</div>
+                                    <div>
+                                        <p class="font-bold text-stone-900 text-xs sm:text-sm leading-tight">Dimas Aditya</p>
+                                        <p class="text-[11px] text-stone-500">Pengunjung</p>
+                                    </div>
+                                </div>
+                                <div class="flex text-amber-400 text-xs gap-0.5">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                            <p class="text-stone-700 text-xs sm:text-sm leading-relaxed">
+                                "Kangen masakan khas Wonogiri langsung terobati di sini. Tekstur mienya kenyal dan nggak gampang lembek."
+                            </p>
+                        </div>
+
+                        <!-- Ulasan 16 -->
+                        <div class="bg-amber-50/40 border border-amber-100 rounded-2xl p-4 sm:p-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-8 h-8 rounded-full bg-amber-700 text-white font-bold text-xs flex items-center justify-center shrink-0">I</div>
+                                    <div>
+                                        <p class="font-bold text-stone-900 text-xs sm:text-sm leading-tight">Indah Permata</p>
+                                        <p class="text-[11px] text-stone-500">Pengunjung</p>
+                                    </div>
+                                </div>
+                                <div class="flex text-amber-400 text-xs gap-0.5">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                            <p class="text-stone-700 text-xs sm:text-sm leading-relaxed">
+                                "Suasananya santai dan nyaman. Kami sekeluarga puas makan di sini, pasti akan datang lagi."
+                            </p>
+                        </div>
+
+                        <!-- Ulasan 17 -->
+                        <div class="bg-amber-50/40 border border-amber-100 rounded-2xl p-4 sm:p-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-8 h-8 rounded-full bg-orange-700 text-white font-bold text-xs flex items-center justify-center shrink-0">H</div>
+                                    <div>
+                                        <p class="font-bold text-stone-900 text-xs sm:text-sm leading-tight">Heri Susanto</p>
+                                        <p class="text-[11px] text-stone-500">Pengunjung</p>
+                                    </div>
+                                </div>
+                                <div class="flex text-amber-400 text-xs gap-0.5">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                            <p class="text-stone-700 text-xs sm:text-sm leading-relaxed">
+                                "Kuah kaldunya gurih alami, nggak berlebihan penyedap. Soto dan baksonya sama-sama enak."
+                            </p>
+                        </div>
+
+                        <!-- Ulasan 18 -->
+                        <div class="bg-amber-50/40 border border-amber-100 rounded-2xl p-4 sm:p-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-8 h-8 rounded-full bg-stone-800 text-white font-bold text-xs flex items-center justify-center shrink-0">R</div>
+                                    <div>
+                                        <p class="font-bold text-stone-900 text-xs sm:text-sm leading-tight">Ratna Sari</p>
+                                        <p class="text-[11px] text-stone-500">Pengunjung</p>
+                                    </div>
+                                </div>
+                                <div class="flex text-amber-400 text-xs gap-0.5">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                            <p class="text-stone-700 text-xs sm:text-sm leading-relaxed">
+                                "Es jeruknya asli perasan jeruk, segar banget. Mie yaminnya juga bikin nagih."
+                            </p>
+                        </div>
+
+                        <!-- Ulasan 19 -->
+                        <div class="bg-amber-50/40 border border-amber-100 rounded-2xl p-4 sm:p-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-8 h-8 rounded-full bg-amber-800 text-white font-bold text-xs flex items-center justify-center shrink-0">A</div>
+                                    <div>
+                                        <p class="font-bold text-stone-900 text-xs sm:text-sm leading-tight">Meta Theresia</p>
+                                        <p class="text-[11px] text-stone-500">Pengunjung</p>
+                                    </div>
+                                </div>
+                                <div class="flex text-amber-400 text-xs gap-0.5">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                            <p class="text-stone-700 text-xs sm:text-sm leading-relaxed">
+                                "Soto dagingnya enak.. Kuahnya gurih sedep.. Baksonya enak... Mbak dan ibunya juga buaik.. Sehat2 semuanya.. Semoga next bisa mampir lagi waktu ke Ngawi ❤"
+                            </p>
+                        </div>
+
+                        <!-- Ulasan 20 -->
+                        <div class="bg-amber-50/40 border border-amber-100 rounded-2xl p-4 sm:p-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-8 h-8 rounded-full bg-orange-800 text-white font-bold text-xs flex items-center justify-center shrink-0">P</div>
+                                    <div>
+                                        <p class="font-bold text-stone-900 text-xs sm:text-sm leading-tight">Putri Maharani</p>
+                                        <p class="text-[11px] text-stone-500">Pengunjung</p>
+                                    </div>
+                                </div>
+                                <div class="flex text-amber-400 text-xs gap-0.5">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                            <p class="text-stone-700 text-xs sm:text-sm leading-relaxed">
+                                "Salah satu depot favorit keluarga. Rasa konsisten, porsi pas, dan pelayanannya ramah."
+                            </p>
+                        </div>
+
                     </div>
+                    <p class="text-[11px] text-stone-500 mt-2 flex items-center gap-1.5">
+                        <i class=""></i>
+                    </p>
                 </div>
 
                 <!-- Foto QR Saja (Tanpa Tambahan Link Google Maps) -->
@@ -512,6 +830,14 @@
             <p class="mt-4 text-stone-500">&copy; 2026 Depot Makan Khas Wonogiri. Selamat Menikmati!</p>
         </div>
     </footer>
+
+    <!-- Tombol WA Tunggal Mengambang di Pojok Bawah (HP & Laptop) -->
+    <a href="https://wa.me/6289678338307?text=Halo%20Depot%20Makan%20Khas%20Wonogiri%2C%20saya%20ingin%20bertanya." target="_blank" rel="noopener noreferrer"
+       aria-label="Chat WhatsApp Penjual"
+       class="fixed bottom-5 right-5 z-50 bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white px-4 py-3 rounded-full shadow-2xl flex items-center gap-2 font-bold text-xs sm:text-sm transition">
+        <i class="fa-brands fa-whatsapp text-xl"></i>
+        <span>WA Penjual</span>
+    </a>
 
     <!-- Script Filter Kategori Menu -->
     <script>
