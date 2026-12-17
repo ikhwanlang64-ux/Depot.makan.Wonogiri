@@ -10,6 +10,7 @@
     <style>
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
         }
         .font-serif-title {
             font-family: 'Playfair Display', serif;
@@ -37,6 +38,137 @@
         .ulasan-scroll::-webkit-scrollbar-thumb {
             background: #d97706;
             border-radius: 9999px;
+        }
+
+        /* =========================================
+           ANIMASI TUMPUKAN KARTU KEUNGGULAN (4:3)
+           SOLID, TANPA CAHAYA, SUSUNAN ACAK SERONG
+           ========================================= */
+        .stack-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            aspect-ratio: 4 / 3;
+            margin: 0 auto;
+            touch-action: none;
+            user-select: none;
+        }
+        .stack-card {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 1.5rem;
+            background-color: #fffdf7;
+            opacity: 1;
+            box-shadow: 0 4px 10px rgba(28, 25, 23, 0.08);
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.3s ease;
+            will-change: transform;
+            backface-visibility: hidden;
+        }
+        .stack-card.card-alt {
+            background-color: #fdf6e7;
+        }
+
+        /* Susunan bertumpuk acak serong kiri/kanan tanpa menerawang */
+        .stack-card[data-pos="0"] {
+            z-index: 40;
+            transform: translate(0px, 0px) scale(1) rotate(0deg);
+        }
+        .stack-card[data-pos="1"] {
+            z-index: 30;
+            transform: translate(18px, 12px) scale(0.96) rotate(7deg);
+        }
+        .stack-card[data-pos="2"] {
+            z-index: 20;
+            transform: translate(-20px, 20px) scale(0.93) rotate(-8deg);
+        }
+        .stack-card[data-pos="3"] {
+            z-index: 10;
+            transform: translate(14px, 28px) scale(0.90) rotate(9deg);
+        }
+
+        /* Animasi kartu depan terlempar ke atas lalu menyelip ke belakang */
+        @keyframes swapToBack {
+            0% {
+                transform: translate(0px, 0px) scale(1) rotate(0deg);
+                z-index: 45;
+            }
+            45% {
+                transform: translate(-12px, -108%) scale(0.95) rotate(-7deg);
+                z-index: 45;
+            }
+            50% {
+                transform: translate(14px, -92%) scale(0.90) rotate(9deg);
+                z-index: 5;
+            }
+            100% {
+                transform: translate(14px, 28px) scale(0.90) rotate(9deg);
+                z-index: 10;
+            }
+        }
+
+        .stack-card.swapping-out {
+            animation: swapToBack 0.65s cubic-bezier(0.34, 1.35, 0.64, 1) forwards;
+        }
+
+        /* =========================================
+           ANIMASI MUNCUL & BERGESER DUA ARAH
+           (AKTIF SAAT >= 50% MASUK & >= 50% KELUAR)
+           ========================================= */
+        .reveal {
+            opacity: 0;
+            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
+        }
+        .reveal-up {
+            transform: translateY(38px);
+        }
+        .reveal-left {
+            transform: translateX(-48px);
+        }
+        .reveal-right {
+            transform: translateX(48px);
+        }
+        .reveal-zoom {
+            transform: scale(0.92);
+        }
+
+        /* Saat sudah setengah lebih masuk halaman */
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translate(0, 0) scale(1);
+        }
+
+        /* Saat sudah setengah lebih meninggalkan halaman */
+        .reveal-up.is-exiting {
+            opacity: 0;
+            transform: translateY(-34px);
+        }
+        .reveal-left.is-exiting {
+            opacity: 0;
+            transform: translateX(48px);
+        }
+        .reveal-right.is-exiting {
+            opacity: 0;
+            transform: translateX(-48px);
+        }
+        .reveal-zoom.is-exiting {
+            opacity: 0;
+            transform: scale(0.90) translateY(-22px);
+        }
+
+        /* Animasi halus untuk gambar saat masuk & keluar viewport */
+        .img-reveal {
+            transform: scale(1.08);
+            opacity: 0.7;
+            transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.75s ease;
+        }
+        .is-visible .img-reveal {
+            transform: scale(1);
+            opacity: 1;
         }
     </style>
 </head>
@@ -88,16 +220,16 @@
     <!-- Hero Section -->
     <header class="hero-bg text-white relative overflow-hidden">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-28 flex flex-col items-center text-center">
-            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs sm:text-sm font-semibold mb-5">
-                <i class=""></i> Racikan Turun-Temurun Khas Wonogiri
+            <span class="reveal reveal-up inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs sm:text-sm font-semibold mb-5">
+                Racikan Turun-Temurun Khas Wonogiri
             </span>
-            <h1 class="font-serif-title text-3xl sm:text-5xl md:text-6xl font-extrabold leading-tight max-w-3xl mb-5">
+            <h1 class="reveal reveal-up font-serif-title text-3xl sm:text-5xl md:text-6xl font-extrabold leading-tight max-w-3xl mb-5" style="transition-delay: 80ms;">
                 Hangatnya Kuah Kaldu & Gurihnya <span class="text-amber-400">Bakso & Mie Ayam</span> Asli Wonogiri
             </h1>
-            <p class="text-stone-200 text-sm sm:text-lg max-w-xl mb-8 leading-relaxed">
+            <p class="reveal reveal-up text-stone-200 text-sm sm:text-lg max-w-xl mb-8 leading-relaxed" style="transition-delay: 160ms;">
                 Nikmati bakso daging sapi pilihan yang kenyal, mie ayam bumbu rempah manis gurih, mie yamin legit, hingga soto kwali wonogiri segar dengan banyak varian pilihan.
             </p>
-            <div class="flex flex-col sm:flex-row gap-3.5 w-full sm:w-auto justify-center">
+            <div class="reveal reveal-up flex flex-col sm:flex-row gap-3.5 w-full sm:w-auto justify-center" style="transition-delay: 240ms;">
                 <a href="https://maps.app.goo.gl/mCL6ZH2KV23WJKNg8?g_st=aw" target="_blank" rel="noopener noreferrer" 
                    class="bg-amber-600 hover:bg-amber-500 active:scale-95 text-white font-bold px-7 py-3.5 rounded-full shadow-xl shadow-amber-950/50 transition flex items-center justify-center gap-2.5 text-base">
                     <i class="fa-solid fa-map-location-dot text-lg"></i>
@@ -112,37 +244,69 @@
         </div>
     </header>
 
-    <!-- Keunggulan Section -->
-    <section id="keunggulan" class="py-10 bg-white border-b border-stone-200/80">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6">
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
-                <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-100 text-center">
-                    <div class="w-11 h-11 mx-auto mb-3 rounded-xl bg-amber-600/10 text-amber-700 flex items-center justify-center text-xl">
-                        <i class="fa-solid fa-award"></i>
+    <!-- Keunggulan Section (Tumpukan Kartu 4:3 Interaktif Scroll ke Atas) -->
+    <section id="keunggulan" class="py-12 sm:py-16 bg-white border-b border-stone-200/80 overflow-visible">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 reveal reveal-zoom">
+            <div class="text-center mb-6">
+                <span class="text-amber-700 font-bold text-[20px] uppercase tracking-widest">Keunggulan Kami</span>
+                <p class="text-stone-500 text-xs mt-1 flex items-center justify-center gap-1.5">
+                    <i class=""></i></p>
+            </div>
+
+            <!-- Wadah Tumpukan Kartu Rasio 4:3 -->
+            <div class="pt-4 pb-12">
+                <div id="keunggulan-stack" class="stack-wrapper" title="Scroll ke atas untuk memindahkan kartu">
+                    
+                    <!-- Kartu 1 -->
+                    <div class="stack-card border-2 border-amber-300 p-6 sm:p-8 flex flex-col items-center justify-center text-center" data-pos="0">
+                        <span class="absolute top-4 right-4 text-[11px] font-extrabold text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-full border border-amber-300">1 / 4</span>
+                        <div class="w-14 h-14 sm:w-16 sm:h-16 mb-4 rounded-2xl bg-amber-600/15 text-amber-700 flex items-center justify-center text-2xl sm:text-3xl">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+                        <h3 class="font-serif-title font-extrabold text-stone-900 text-xl sm:text-2xl">Resep Asli Wonogiri</h3>
+                        <p class="text-xs sm:text-sm text-stone-600 mt-2 max-w-xs leading-relaxed">Bumbu rempah otentik khas kampung halaman yang diracik turun-temurun.</p>
                     </div>
-                    <h3 class="font-bold text-stone-900 text-sm sm:text-base">Resep Asli Wonogiri</h3>
-                    <p class="text-xs text-stone-600 mt-1">Bumbu rempah otentik khas kampung halaman.</p>
+
+                    <!-- Kartu 2 -->
+                    <div class="stack-card card-alt border-2 border-amber-300 p-6 sm:p-8 flex flex-col items-center justify-center text-center" data-pos="1">
+                        <span class="absolute top-4 right-4 text-[11px] font-extrabold text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-full border border-amber-300">2 / 4</span>
+                        <div class="w-14 h-14 sm:w-16 sm:h-16 mb-4 rounded-2xl bg-amber-600/15 text-amber-700 flex items-center justify-center text-2xl sm:text-3xl">
+                            <i class="fa-solid fa-layer-group"></i>
+                        </div>
+                        <h3 class="font-serif-title font-extrabold text-stone-900 text-xl sm:text-2xl">Banyak Varian Pilihan</h3>
+                        <p class="text-xs sm:text-sm text-stone-600 mt-2 max-w-xs leading-relaxed">Mulai porsi biasa, jumbo, ceker, kepala, sayap & ati ampela lengkap.</p>
+                    </div>
+
+                    <!-- Kartu 3 -->
+                    <div class="stack-card border-2 border-amber-300 p-6 sm:p-8 flex flex-col items-center justify-center text-center" data-pos="2">
+                        <span class="absolute top-4 right-4 text-[11px] font-extrabold text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-full border border-amber-300">3 / 4</span>
+                        <div class="w-14 h-14 sm:w-16 sm:h-16 mb-4 rounded-2xl bg-amber-600/15 text-amber-700 flex items-center justify-center text-2xl sm:text-3xl">
+                            <i class="fa-solid fa-leaf"></i>
+                        </div>
+                        <h3 class="font-serif-title font-extrabold text-stone-900 text-xl sm:text-2xl">Bahan Segar Harian</h3>
+                        <p class="text-xs sm:text-sm text-stone-600 mt-2 max-w-xs leading-relaxed">Sayuran segar pilihan & mie kenyal buatan sendiri tanpa bahan pengawet.</p>
+                    </div>
+
+                    <!-- Kartu 4 -->
+                    <div class="stack-card card-alt border-2 border-amber-300 p-6 sm:p-8 flex flex-col items-center justify-center text-center" data-pos="3">
+                        <span class="absolute top-4 right-4 text-[11px] font-extrabold text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-full border border-amber-300">4 / 4</span>
+                        <div class="w-14 h-14 sm:w-16 sm:h-16 mb-4 rounded-2xl bg-amber-600/15 text-amber-700 flex items-center justify-center text-2xl sm:text-3xl">
+                            <i class="fa-solid fa-wallet"></i>
+                        </div>
+                        <h3 class="font-serif-title font-extrabold text-stone-900 text-xl sm:text-2xl">Harga Bersahabat</h3>
+                        <p class="text-xs sm:text-sm text-stone-600 mt-2 max-w-xs leading-relaxed">Porsi melimpah dan mengenyangkan, sangat pas untuk dinikmati bersama keluarga.</p>
+                    </div>
+
                 </div>
-                <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-100 text-center">
-                    <div class="w-11 h-11 mx-auto mb-3 rounded-xl bg-amber-600/10 text-amber-700 flex items-center justify-center text-xl">
-                        <i class="fa-solid fa-layer-group"></i>
-                    </div>
-                    <h3 class="font-bold text-stone-900 text-sm sm:text-base">Banyak Varian Pilihan</h3>
-                    <p class="text-xs text-stone-600 mt-1">Mulai porsi biasa, jumbo, ceker, kepala, sayap & ati ampela.</p>
-                </div>
-                <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-100 text-center">
-                    <div class="w-11 h-11 mx-auto mb-3 rounded-xl bg-amber-600/10 text-amber-700 flex items-center justify-center text-xl">
-                        <i class="fa-solid fa-leaf"></i>
-                    </div>
-                    <h3 class="font-bold text-stone-900 text-sm sm:text-base">Bahan Segar Harian</h3>
-                    <p class="text-xs text-stone-600 mt-1">Sayuran segar & mie kenyal tanpa pengawet.</p>
-                </div>
-                <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-100 text-center">
-                    <div class="w-11 h-11 mx-auto mb-3 rounded-xl bg-amber-600/10 text-amber-700 flex items-center justify-center text-xl">
-                        <i class="fa-solid fa-wallet"></i>
-                    </div>
-                    <h3 class="font-bold text-stone-900 text-sm sm:text-base">Harga Bersahabat</h3>
-                    <p class="text-xs text-stone-600 mt-1">Porsi mengenyangkan pas untuk keluarga.</p>
+            </div>
+
+            <!-- Indikator Titik -->
+            <div class="flex items-center justify-center gap-3 mt-1">
+                <div id="stack-dots" class="flex items-center gap-1.5">
+                    <span class="w-6 h-2 rounded-full bg-amber-600 transition-all duration-300"></span>
+                    <span class="w-2 h-2 rounded-full bg-amber-200 transition-all duration-300"></span>
+                    <span class="w-2 h-2 rounded-full bg-amber-200 transition-all duration-300"></span>
+                    <span class="w-2 h-2 rounded-full bg-amber-200 transition-all duration-300"></span>
                 </div>
             </div>
         </div>
@@ -151,9 +315,9 @@
     <!-- Menu Section -->
     <section id="menu" class="py-14 sm:py-20">
         <div class="max-w-6xl mx-auto px-4 sm:px-6">
-            <div class="text-center max-w-3xl mx-auto mb-8">
+            <div class="text-center max-w-3xl mx-auto mb-8 reveal reveal-up">
                 <span class="inline-flex items-center gap-1.5 bg-amber-100 text-amber-900 border border-amber-300 font-extrabold text-xs uppercase tracking-wider px-3.5 py-1.5 rounded-full shadow-sm">
-                    <i class=""></i> Tersedia Beragam Varian Menu & Topping
+                    Tersedia Beragam Varian Menu & Topping
                 </span>
                 <h2 class="font-serif-title text-3xl sm:text-4xl font-extrabold text-stone-900 mt-2">Menu Spesial & Varian Depot</h2>
                 <p class="text-stone-600 text-sm sm:text-base mt-2">
@@ -162,7 +326,7 @@
             </div>
 
             <!-- Filter Tabs (Mobile Friendly Horizontal Scroll) -->
-            <div class="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-6">
+            <div class="reveal reveal-up flex items-center justify-start sm:justify-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-6">
                 <button onclick="filterMenu('semua', this)" class="menu-tab active bg-amber-600 text-white px-5 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition shadow-sm">
                     Semua Varian Menu
                 </button>
@@ -183,10 +347,10 @@
             <!-- Menu Grid -->
             <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                 
-                <!-- Item 1: Bakso Harapan Jaya (Banyak Varian) -->
-                <div class="menu-item bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md border-2 border-amber-300/80 transition flex flex-col" data-category="bakso">
+                <!-- Item 1: Bakso Harapan Jaya -->
+                <div class="menu-item reveal reveal-up bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md border-2 border-amber-300/80 transition flex flex-col" data-category="bakso">
                     <div class="relative h-52 overflow-hidden bg-stone-200">
-                        <img src="Bakso Wonogiri.jpeg" alt="Bakso Harapan Jaya" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                        <img src="Bakso Wonogiri.jpeg" alt="Bakso Harapan Jaya" class="img-reveal w-full h-full object-cover hover:scale-105 transition duration-500">
                         <span class="absolute top-3 left-3 bg-red-600 text-white text-[11px] font-bold px-2.5 py-1 rounded-full shadow">
                             <i class="fa-solid fa-star mr-1"></i> Best Seller
                         </span>
@@ -212,16 +376,16 @@
                             </div>
                         </div>
                         <div class="mt-4 pt-2.5 border-t border-stone-100 flex items-center justify-between text-[11px] font-semibold text-amber-800">
-                            <span><i class=""></i></span>
+                            <span></span>
                             <span></span>
                         </div>
                     </div>
                 </div>
 
-                <!-- Item 2: Mie Ayam Harapan Jaya (Banyak Varian) -->
-                <div class="menu-item bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md border-2 border-amber-400 transition flex flex-col" data-category="mie">
+                <!-- Item 2: Mie Ayam Harapan Jaya -->
+                <div class="menu-item reveal reveal-up bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md border-2 border-amber-400 transition flex flex-col" data-category="mie">
                     <div class="relative h-52 overflow-hidden bg-stone-200">
-                        <img src="Mie ayam wonogiri.jpeg" alt="Mie Ayam Harapan Jaya" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                        <img src="Mie ayam wonogiri.jpeg" alt="Mie Ayam Harapan Jaya" class="img-reveal w-full h-full object-cover hover:scale-105 transition duration-500">
                         <span class="absolute top-3 left-3 bg-red-600 text-white text-[11px] font-bold px-2.5 py-1 rounded-full shadow">
                             <i class="fa-solid fa-star mr-1"></i> Paling Banyak Varian
                         </span>
@@ -259,16 +423,16 @@
                             </div>
                         </div>
                         <div class="mt-4 pt-2.5 border-t border-stone-100 flex items-center justify-between text-[11px] font-semibold text-amber-800">
-                            <span><i class=""></i></span>
+                            <span></span>
                             <span></span>
                         </div>   
                     </div>
                 </div>
 
-                <!-- Item 3: Mie Yamin (Banyak Varian) -->
-                <div class="menu-item bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md border-2 border-amber-300/80 transition flex flex-col" data-category="mie">
+                <!-- Item 3: Mie Yamin -->
+                <div class="menu-item reveal reveal-up bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md border-2 border-amber-300/80 transition flex flex-col" data-category="mie">
                     <div class="relative h-52 overflow-hidden bg-stone-200">
-                        <img src="Mie yamin.jpeg" alt="Mie Yamin" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                        <img src="Mie yamin.jpeg" alt="Mie Yamin" class="img-reveal w-full h-full object-cover hover:scale-105 transition duration-500">
                         <span class="absolute top-3 left-3 bg-amber-600 text-white text-[11px] font-bold px-2.5 py-1 rounded-full shadow">
                             Spesial
                         </span>
@@ -298,16 +462,16 @@
                             </div>
                         </div>
                         <div class="mt-4 pt-2.5 border-t border-stone-100 flex items-center justify-between text-[11px] font-semibold text-amber-800">
-                            <span><i class=""></i></span>
+                            <span></span>
                             <span></span>
                         </div>
                     </div>
                 </div>
 
-                <!-- Item 4: Soto Kwali (Banyak Varian) -->
-                <div class="menu-item bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md border-2 border-amber-300/80 transition flex flex-col" data-category="soto">
+                <!-- Item 4: Soto Kwali -->
+                <div class="menu-item reveal reveal-up bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md border-2 border-amber-300/80 transition flex flex-col" data-category="soto">
                     <div class="relative h-52 overflow-hidden bg-stone-200">
-                        <img src="Soto wonogiri.jpeg" alt="Soto Kwali" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                        <img src="Soto wonogiri.jpeg" alt="Soto Kwali" class="img-reveal w-full h-full object-cover hover:scale-105 transition duration-500">
                         <span class="absolute bottom-3 right-3 bg-stone-950/90 text-amber-300 border border-amber-400/50 text-[11px] font-extrabold px-3 py-1 rounded-full shadow">
                             <i class="fa-solid fa-list-ul mr-1"></i> 4 Varian Soto Kwali
                         </span>
@@ -331,16 +495,16 @@
                             </div>
                         </div>
                         <div class="mt-4 pt-2.5 border-t border-stone-100 flex items-center justify-between text-[11px] font-semibold text-amber-800">
-                            <span><i class=""></i></span>
+                            <span></span>
                             <span></span>
                         </div>
                     </div>
                 </div>
 
-                <!-- Item 5: Minuman Teh (Banyak Varian) -->
-                <div class="menu-item bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md border-2 border-amber-300/80 transition flex flex-col" data-category="minuman">
+                <!-- Item 5: Minuman Teh -->
+                <div class="menu-item reveal reveal-up bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md border-2 border-amber-300/80 transition flex flex-col" data-category="minuman">
                     <div class="relative h-52 overflow-hidden bg-stone-200">
-                        <img src="minuman Teh.jpeg" alt="Minuman Teh" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                        <img src="minuman Teh.jpeg" alt="Minuman Teh" class="img-reveal w-full h-full object-cover hover:scale-105 transition duration-500">
                         <span class="absolute bottom-3 right-3 bg-stone-950/90 text-amber-300 border border-amber-400/50 text-[11px] font-extrabold px-3 py-1 rounded-full shadow">
                             <i class="fa-solid fa-list-ul mr-1"></i> 6 Varian Teh & Lemon Tea
                         </span>
@@ -366,16 +530,16 @@
                             </div>
                         </div>
                         <div class="mt-4 pt-2.5 border-t border-stone-100 flex items-center justify-between text-[11px] font-semibold text-amber-800">
-                            <span><i class=""></i></span>
+                            <span></span>
                             <span></span>
                         </div>
                     </div>
                 </div>
 
-                <!-- Item 6: Minuman Jeruk (Banyak Varian) -->
-                <div class="menu-item bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md border-2 border-amber-300/80 transition flex flex-col" data-category="minuman">
+                <!-- Item 6: Minuman Jeruk -->
+                <div class="menu-item reveal reveal-up bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md border-2 border-amber-300/80 transition flex flex-col" data-category="minuman">
                     <div class="relative h-52 overflow-hidden bg-stone-200">
-                        <img src="minuman Jeruk.jpeg" alt="Minuman Jeruk" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                        <img src="minuman Jeruk.jpeg" alt="Minuman Jeruk" class="img-reveal w-full h-full object-cover hover:scale-105 transition duration-500">
                         <span class="absolute bottom-3 right-3 bg-stone-950/90 text-amber-300 border border-amber-400/50 text-[11px] font-extrabold px-3 py-1 rounded-full shadow">
                             <i class="fa-solid fa-list-ul mr-1"></i> 3 Varian Jeruk
                         </span>
@@ -398,16 +562,16 @@
                             </div>
                         </div>
                         <div class="mt-4 pt-2.5 border-t border-stone-100 flex items-center justify-between text-[11px] font-semibold text-amber-800">
-                            <span><i class=""></i></span>
+                            <span></span>
                             <span></span>
                         </div>
                     </div>
                 </div>
 
-                <!-- Item 7: Kopi & Susu (Banyak Varian) -->
-                <div class="menu-item bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md border-2 border-amber-300/80 transition flex flex-col" data-category="minuman">
+                <!-- Item 7: Kopi & Susu -->
+                <div class="menu-item reveal reveal-up bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md border-2 border-amber-300/80 transition flex flex-col" data-category="minuman">
                     <div class="relative h-52 overflow-hidden bg-stone-200">
-                        <img src="Kopi.jpeg" alt="Kopi & Susu" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                        <img src="Kopi.jpeg" alt="Kopi & Susu" class="img-reveal w-full h-full object-cover hover:scale-105 transition duration-500">
                         <span class="absolute bottom-3 right-3 bg-stone-950/90 text-amber-300 border border-amber-400/50 text-[11px] font-extrabold px-3 py-1 rounded-full shadow">
                             <i class="fa-solid fa-list-ul mr-1"></i> 3 Varian Kopi & Susu
                         </span>
@@ -430,7 +594,7 @@
                             </div>
                         </div>
                         <div class="mt-4 pt-2.5 border-t border-stone-100 flex items-center justify-between text-[11px] font-semibold text-amber-800">
-                            <span><i class=""></i></span>
+                            <span></span>
                             <span></span>
                         </div>
                     </div>
@@ -442,7 +606,7 @@
 
     <!-- Promo / Ajakan Berkunjung Banner -->
     <section class="py-10 px-4 sm:px-6">
-        <div class="max-w-5xl mx-auto bg-gradient-to-r from-amber-700 to-orange-800 rounded-3xl p-6 sm:p-10 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="reveal reveal-zoom max-w-5xl mx-auto bg-gradient-to-r from-amber-700 to-orange-800 rounded-3xl p-6 sm:p-10 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
             <div class="text-center md:text-left">
                 <span class="inline-block bg-white/20 text-amber-100 text-xs font-bold px-3 py-1 rounded-full mb-2">
                     Makan di Tempat & Bungkus
@@ -456,11 +620,11 @@
     </section>
 
     <!-- Lokasi & Jam Operasional -->
-    <section id="lokasi" class="py-14 sm:py-20 bg-stone-900 text-white">
+    <section id="lokasi" class="py-14 sm:py-20 bg-stone-900 text-white overflow-hidden">
         <div class="max-w-6xl mx-auto px-4 sm:px-6">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
-                <!-- Di HP tampil di atas (jam operasional), kotak Depot di bawah jam operasional; di Desktop kotak Depot di kanan -->
-                <div class="lg:order-1">
+                <!-- Jam Operasional -->
+                <div class="lg:order-1 reveal reveal-left">
                     <span class="text-amber-400 font-bold text-xs uppercase tracking-widest">Temukan Kami</span>
                     <h2 class="font-serif-title text-3xl sm:text-4xl font-bold mt-1 mb-4">Lokasi & Jam Buka Depot</h2>
                     <p class="text-stone-300 text-sm sm:text-base mb-6 leading-relaxed">
@@ -480,8 +644,8 @@
                     </div>
                 </div>
 
-                <!-- Visual Card Maps (Di bawah Jam Operasional pada HP, di Sebelah Kanan pada Desktop) -->
-                <div class="lg:order-2 bg-stone-800 rounded-3xl p-6 sm:p-8 border border-stone-700 text-center relative overflow-hidden">
+                <!-- Visual Card Maps -->
+                <div class="lg:order-2 reveal reveal-right bg-stone-800 rounded-3xl p-6 sm:p-8 border border-stone-700 text-center relative overflow-hidden">
                     <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-amber-600/20 border-2 border-amber-500 flex items-center justify-center text-amber-400 text-3xl animate-bounce">
                         <i class="fa-solid fa-location-dot"></i>
                     </div>
@@ -506,10 +670,10 @@
         </div>
     </section>
 
-    <!-- Ulasan Pengunjung & Foto QR (Di Akhir Setelah Jam Operasional) -->
-    <section id="ulasan" class="py-14 sm:py-20 bg-white border-t border-stone-200/80">
+    <!-- Ulasan Pengunjung & Foto QR -->
+    <section id="ulasan" class="py-14 sm:py-20 bg-white border-t border-stone-200/80 overflow-hidden">
         <div class="max-w-6xl mx-auto px-4 sm:px-6">
-            <div class="text-center max-w-2xl mx-auto mb-10">
+            <div class="text-center max-w-2xl mx-auto mb-10 reveal reveal-up">
                 <span class="text-amber-700 font-bold text-xs uppercase tracking-widest">Ulasan Pelanggan</span>
                 <h2 class="font-serif-title text-3xl sm:text-4xl font-extrabold text-stone-900 mt-1">Apa Kata Pengunjung?</h2>
                 <p class="text-stone-600 text-sm sm:text-base mt-2">
@@ -518,8 +682,8 @@
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
-                <!-- Daftar Ulasan Satu Baris: 2 Tampil Awal, Ulasan ke-3 dst Bisa Di-scroll ke Bawah (Total 20 Ulasan) -->
-                <div class="lg:col-span-2">
+                <!-- Daftar Ulasan -->
+                <div class="lg:col-span-2 reveal reveal-left">
                     <div class="ulasan-scroll max-h-[268px] overflow-y-auto pr-2 space-y-3.5">
                         
                         <!-- Ulasan 1 -->
@@ -903,14 +1067,11 @@
                         </div>
 
                     </div>
-                    <p class="text-[11px] text-stone-500 mt-2 flex items-center gap-1.5">
-                        <i class=""></i>
-                    </p>
                 </div>
 
-                <!-- Foto QR Saja (Tanpa Tambahan Link Google Maps) -->
-                <div class="bg-white rounded-3xl p-3 border border-stone-200 shadow-md overflow-hidden">
-                    <img src="QR ulasan.png" alt="QR Ulasan" class="w-full h-auto rounded-2xl object-contain mx-auto">
+                <!-- Foto QR Saja -->
+                <div class="reveal reveal-right bg-white rounded-3xl p-3 border border-stone-200 shadow-md overflow-hidden">
+                    <img src="QR ulasan.png" alt="QR Ulasan" class="img-reveal w-full h-auto rounded-2xl object-contain mx-auto">
                 </div>
             </div>
         </div>
@@ -918,14 +1079,14 @@
 
     <!-- Footer -->
     <footer class="bg-stone-950 text-stone-400 py-8 border-t border-stone-800 text-center text-xs sm:text-sm">
-        <div class="max-w-6xl mx-auto px-4">
+        <div class="max-w-6xl mx-auto px-4 reveal reveal-up">
             <p class="font-semibold text-stone-200">Depot Harapan Jaya Khas Wonogiri</p>
             <p class="mt-1">Spesialis Bakso, Mie Ayam, Mie Yamin, Soto Kwali & Aneka Minuman. Selamat Menikmati!</p>
             <p class="mt-4 text-stone-500">&copy; 2026 Jasa pembuatan website hub. 08976673778</p>
         </div>
     </footer>
 
-    <!-- Tombol WA Tunggal Mengambang di Sisi Kanan Atas (Di Bawah Navbar, Sejajar Area Kanan Atas Hero) -->
+    <!-- Tombol WA Tunggal Mengambang -->
     <a href="https://wa.me/6289678338307?text=Halo%20Depot%20Harapan%20Jaya%20Khas%20Wonogiri%2C%20saya%20ingin%20menanyakan%20menu%20yang%20tersedia%20pada%20website!!!%2C%20apakah%20Depot%20masih%20Buka!!?." target="_blank" rel="noopener noreferrer"
        aria-label="Chat WhatsApp Penjual"
        class="fixed top-20 right-4 sm:right-6 z-40 bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white px-4 py-2.5 rounded-full shadow-2xl flex items-center gap-2 font-bold text-xs sm:text-sm transition">
@@ -933,8 +1094,11 @@
         <span>Whatsapp</span>
     </a>
 
-    <!-- Script Filter Kategori Menu -->
+    <!-- Scripts -->
     <script>
+        let evaluateRevealState = null;
+
+        // 1. Filter Kategori Menu
         function filterMenu(category, btnElement) {
             const tabs = document.querySelectorAll('.menu-tab');
             tabs.forEach(tab => {
@@ -952,7 +1116,180 @@
                     item.style.display = 'none';
                 }
             });
+
+            if (typeof evaluateRevealState === 'function') {
+                requestAnimationFrame(evaluateRevealState);
+            }
         }
+
+        // 2. Interaksi Tumpukan Kartu Keunggulan
+        const stackContainer = document.getElementById('keunggulan-stack');
+        const cards = Array.from(stackContainer.querySelectorAll('.stack-card'));
+        const dots = Array.from(document.querySelectorAll('#stack-dots span'));
+        let activeFrontIndex = 0;
+        let isSwapping = false;
+        let wheelCooldown = false;
+        let finishedAllCards = false;
+
+        function updateDots(index) {
+            dots.forEach((dot, idx) => {
+                if (idx === index) {
+                    dot.classList.remove('w-2', 'bg-amber-200');
+                    dot.classList.add('w-6', 'bg-amber-600');
+                } else {
+                    dot.classList.remove('w-6', 'bg-amber-600');
+                    dot.classList.add('w-2', 'bg-amber-200');
+                }
+            });
+        }
+
+        function swapNextCard() {
+            if (isSwapping) return;
+            isSwapping = true;
+
+            const frontCard = cards.find(c => parseInt(c.dataset.pos, 10) === 0);
+            if (!frontCard) {
+                isSwapping = false;
+                return;
+            }
+
+            frontCard.classList.add('swapping-out');
+
+            cards.forEach(card => {
+                const pos = parseInt(card.dataset.pos, 10);
+                if (pos > 0) {
+                    card.dataset.pos = pos - 1;
+                }
+            });
+
+            const nextIndex = (activeFrontIndex + 1) % cards.length;
+            if (nextIndex === 0) {
+                finishedAllCards = true;
+            }
+            activeFrontIndex = nextIndex;
+            updateDots(activeFrontIndex);
+
+            setTimeout(() => {
+                frontCard.classList.remove('swapping-out');
+                frontCard.dataset.pos = cards.length - 1;
+                isSwapping = false;
+            }, 650);
+        }
+
+        document.getElementById('keunggulan').addEventListener('mouseenter', () => {
+            finishedAllCards = false;
+        });
+
+        stackContainer.addEventListener('wheel', (e) => {
+            if (finishedAllCards || e.deltaY < -4) {
+                return;
+            }
+
+            if (e.deltaY > 4) {
+                e.preventDefault();
+                e.stopPropagation();
+
+                if (!wheelCooldown && !isSwapping) {
+                    wheelCooldown = true;
+                    swapNextCard();
+                    setTimeout(() => {
+                        wheelCooldown = false;
+                    }, 680);
+                }
+            }
+        }, { passive: false });
+
+        let touchStartY = 0;
+        let touchSwapped = false;
+
+        stackContainer.addEventListener('touchstart', (e) => {
+            touchStartY = e.touches[0].clientY;
+            touchSwapped = false;
+        }, { passive: true });
+
+        stackContainer.addEventListener('touchmove', (e) => {
+            if (finishedAllCards) return;
+
+            const currentY = e.touches[0].clientY;
+            const deltaY = touchStartY - currentY;
+
+            if (deltaY > 22) {
+                if (e.cancelable) e.preventDefault();
+                if (!touchSwapped && !isSwapping) {
+                    touchSwapped = true;
+                    swapNextCard();
+                }
+            }
+        }, { passive: false });
+
+        // 3. Animasi Muncul & Bergeser Saat Sudah Setengah (>= 50%) Masuk / Keluar Layar
+        document.addEventListener('DOMContentLoaded', () => {
+            const revealElements = Array.from(document.querySelectorAll('.reveal'));
+
+            const menuCards = document.querySelectorAll('#menu-grid .reveal');
+            menuCards.forEach((card, idx) => {
+                card.style.transitionDelay = `${(idx % 3) * 80}ms`;
+            });
+
+            function isHalfwayInView(el) {
+                const style = window.getComputedStyle(el);
+                if (style.display === 'none' || style.visibility === 'hidden') return false;
+
+                const rect = el.getBoundingClientRect();
+                const vh = window.innerHeight || document.documentElement.clientHeight;
+                const height = rect.height;
+
+                if (height <= 0) return false;
+
+                const visibleTop = Math.max(0, rect.top);
+                const visibleBottom = Math.min(vh, rect.bottom);
+                const visibleHeight = Math.max(0, visibleBottom - visibleTop);
+                const visibleRatio = visibleHeight / height;
+
+                // Aktif jika >= 50% elemen sudah masuk layar, atau pusat layar berada di dalam elemen tinggi
+                const centerInside = rect.top < vh * 0.45 && rect.bottom > vh * 0.55;
+                return visibleRatio >= 0.5 || centerInside;
+            }
+
+            function updateElements(targets) {
+                targets.forEach(el => {
+                    if (isHalfwayInView(el)) {
+                        el.classList.remove('is-exiting');
+                        el.classList.add('is-visible');
+                    } else {
+                        el.classList.remove('is-visible');
+                        el.classList.add('is-exiting');
+                    }
+                });
+            }
+
+            evaluateRevealState = () => updateElements(revealElements);
+
+            const thresholds = [0, 0.1, 0.25, 0.4, 0.5, 0.6, 0.75, 0.9, 1];
+            const observer = new IntersectionObserver((entries) => {
+                const changed = entries.map(entry => entry.target);
+                updateElements(changed);
+            }, {
+                threshold: thresholds
+            });
+
+            revealElements.forEach(el => observer.observe(el));
+
+            // Sinkronisasi saat scroll agar ambang 50% selalu presisi di segala arah
+            let scrollRaf = null;
+            window.addEventListener('scroll', () => {
+                if (scrollRaf) return;
+                scrollRaf = requestAnimationFrame(() => {
+                    evaluateRevealState();
+                    scrollRaf = null;
+                });
+            }, { passive: true });
+
+            window.addEventListener('resize', evaluateRevealState, { passive: true });
+
+            // Evaluasi awal saat halaman dibuka
+            requestAnimationFrame(evaluateRevealState);
+        });
     </script>
 </body>
 </html>
