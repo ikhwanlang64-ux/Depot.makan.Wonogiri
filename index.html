@@ -123,58 +123,58 @@
             animation: swapToBack 0.55s cubic-bezier(0.34, 1.3, 0.64, 1) forwards;
         }
 
-        /* =========================================
-           ANIMASI MUNCUL & BERGESER DUA ARAH
-           (AKTIF SAAT >= 50% MASUK & >= 50% KELUAR)
+       /* =========================================
+           ANIMASI DUA ARAH SMOOTH (HP & LAPTOP)
+           MASUK & KELUAR CEPAT TANPA DELAY
            ========================================= */
         .reveal {
             opacity: 0;
-            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
-                        transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
             will-change: opacity, transform;
         }
         .reveal-up {
-            transform: translateY(34px);
+            transform: translateY(22px);
         }
         .reveal-left {
-            transform: translateX(-32px);
+            transform: translateX(-22px);
         }
         .reveal-right {
-            transform: translateX(32px);
+            transform: translateX(22px);
         }
         .reveal-zoom {
-            transform: scale(0.93);
+            transform: scale(0.95);
         }
 
-        /* Saat sudah setengah lebih masuk halaman */
+        /* Saat elemen berada di dalam layar */
         .reveal.is-visible {
             opacity: 1;
             transform: translate(0, 0) scale(1);
         }
 
-        /* Saat sudah setengah lebih meninggalkan halaman */
+        /* Saat elemen meninggalkan layar (bergeser keluar halus) */
         .reveal-up.is-exiting {
             opacity: 0;
-            transform: translateY(-28px);
+            transform: translateY(-20px);
         }
         .reveal-left.is-exiting {
             opacity: 0;
-            transform: translateX(32px);
+            transform: translateX(22px);
         }
         .reveal-right.is-exiting {
             opacity: 0;
-            transform: translateX(-32px);
+            transform: translateX(-22px);
         }
         .reveal-zoom.is-exiting {
             opacity: 0;
-            transform: scale(0.91) translateY(-18px);
+            transform: scale(0.94) translateY(-14px);
         }
 
-        /* Animasi halus untuk gambar saat masuk & keluar viewport */
+        /* Animasi halus untuk gambar saat masuk & keluar */
         .img-reveal {
-            transform: scale(1.06);
-            opacity: 0.75;
-            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.7s ease;
+            transform: scale(1.04);
+            opacity: 0.85;
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
         }
         .is-visible .img-reveal {
             transform: scale(1);
@@ -185,7 +185,7 @@
 <body class="bg-amber-50/40 text-stone-800 antialiased selection:bg-amber-600 selection:text-white pt-16">
 
     <!-- Navbar -->
-   <nav class="fixed top-0 left-0 right-0 z-50 bg-stone-950/95 backdrop-blur-md text-white border-b border-amber-900/40 shadow-lg w-full">
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-stone-950/95 backdrop-blur-md text-white border-b border-amber-900/40 shadow-lg w-full">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
             <a href="#" class="flex items-center gap-2 shrink-0">
                 <span class="w-9 h-9 rounded-full bg-amber-600 flex items-center justify-center text-white font-bold text-lg shadow">
@@ -1092,7 +1092,15 @@
         <div class="max-w-6xl mx-auto px-4 reveal reveal-up">
             <p class="font-semibold text-stone-200">Depot Harapan Jaya Khas Wonogiri</p>
             <p class="mt-1">Spesialis Bakso, Mie Ayam, Mie Yamin, Soto Kwali & Aneka Minuman. Selamat Menikmati!</p>
-            <p class="mt-4 text-stone-500">&copy; 2026 Jasa pembuatan website hub. 08976673778</p>
+            <p class="mt-4 text-stone-500">
+                &copy; 2026 Jasa pembuatan website hub./klik 
+                <a href="https://wa.me/628976673778?text=Halo%2C%20saya%20tertarik%20dengan%20jasa%20pembuatan%20website." 
+                   target="_blank" 
+                   rel="noopener noreferrer" 
+                   class="text-amber-400 hover:text-amber-300 underline decoration-amber-400/50 underline-offset-2 font-semibold transition">
+                    08976673778
+                </a>
+            </p>
         </div>
     </footer>
 
@@ -1246,70 +1254,55 @@
             }
         });
 
-        // 3. Animasi Muncul & Bergeser Saat Sudah Setengah (>= 50%) Masuk / Keluar Layar
+       // 3. Animasi Dua Arah Smooth (HP & Laptop, Tanpa Delay Setengah Layar)
         document.addEventListener('DOMContentLoaded', () => {
             const revealElements = Array.from(document.querySelectorAll('.reveal'));
 
+            // Jeda berurutan ringan hanya di laptop/tablet agar di HP langsung responsif
+            const isMobile = window.innerWidth < 640;
             const menuCards = document.querySelectorAll('#menu-grid .reveal');
             menuCards.forEach((card, idx) => {
-                card.style.transitionDelay = `${(idx % 3) * 80}ms`;
+                card.style.transitionDelay = isMobile ? '0ms' : `${(idx % 3) * 60}ms`;
             });
 
-            function isHalfwayInView(el) {
-                const style = window.getComputedStyle(el);
-                if (style.display === 'none' || style.visibility === 'hidden') return false;
-
-                const rect = el.getBoundingClientRect();
-                const vh = window.innerHeight || document.documentElement.clientHeight;
-                const height = rect.height;
-
-                if (height <= 0) return false;
-
-                const visibleTop = Math.max(0, rect.top);
-                const visibleBottom = Math.min(vh, rect.bottom);
-                const visibleHeight = Math.max(0, visibleBottom - visibleTop);
-                const visibleRatio = visibleHeight / height;
-
-                const centerInside = rect.top < vh * 0.45 && rect.bottom > vh * 0.55;
-                return visibleRatio >= 0.5 || centerInside;
-            }
-
-            function updateElements(targets) {
-                targets.forEach(el => {
-                    if (isHalfwayInView(el)) {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    const el = entry.target;
+                    if (entry.isIntersecting) {
                         el.classList.remove('is-exiting');
                         el.classList.add('is-visible');
                     } else {
                         el.classList.remove('is-visible');
-                        el.classList.add('is-exiting');
+                        // Jika elemen sudah lewat di atas layar, pakai animasi keluar (is-exiting)
+                        // Jika masih di bawah layar, kembali ke posisi awal (siap naik lagi)
+                        if (entry.boundingClientRect.top < 0) {
+                            el.classList.add('is-exiting');
+                        } else {
+                            el.classList.remove('is-exiting');
+                        }
                     }
                 });
-            }
-
-            evaluateRevealState = () => updateElements(revealElements);
-
-            const thresholds = [0, 0.1, 0.25, 0.4, 0.5, 0.6, 0.75, 0.9, 1];
-            const observer = new IntersectionObserver((entries) => {
-                const changed = entries.map(entry => entry.target);
-                updateElements(changed);
             }, {
-                threshold: thresholds
+                threshold: 0.12, // Cukup ~12% masuk layar langsung muncul (tidak nunggu setengah)
+                rootMargin: '0px 0px -4% 0px'
             });
 
             revealElements.forEach(el => observer.observe(el));
 
-            let scrollRaf = null;
-            window.addEventListener('scroll', () => {
-                if (scrollRaf) return;
-                scrollRaf = requestAnimationFrame(() => {
-                    evaluateRevealState();
-                    scrollRaf = null;
+            // Dipanggil saat filter menu diklik agar kartu yang baru tampil langsung beranimasi
+            evaluateRevealState = () => {
+                revealElements.forEach(el => {
+                    const style = window.getComputedStyle(el);
+                    if (style.display !== 'none') {
+                        const rect = el.getBoundingClientRect();
+                        const vh = window.innerHeight || document.documentElement.clientHeight;
+                        if (rect.top < vh * 0.96 && rect.bottom > 0) {
+                            el.classList.remove('is-exiting');
+                            el.classList.add('is-visible');
+                        }
+                    }
                 });
-            }, { passive: true });
-
-            window.addEventListener('resize', evaluateRevealState, { passive: true });
-
-            requestAnimationFrame(evaluateRevealState);
+            };
         });
     </script>
 </body>
